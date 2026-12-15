@@ -1,26 +1,25 @@
-import type React from "react";
+import type { ReactNode } from "react";
 
-import type { LucideProps } from "lucide-react";
+import type { TileLayerOptions } from "leaflet";
+import type { LucideIcon } from "lucide-react";
 
-type IconType = React.ForwardRefExoticComponent<Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>>;
+export type TIcon = LucideIcon;
 
-interface WrapperProps {
+export interface IWrapper {
   className?: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
 }
 
-interface ProviderProps<TProvided> {
-  renderChildren: (provided: TProvided) => React.ReactNode;
-}
-
-interface LinkProps {
-  key: string;
+export interface ICategory {
   title: string;
-  link: string;
-  icon: IconType;
+  locations: ILocation[];
+  colors: {
+    marker: string;
+    select: string;
+  };
 }
 
-interface LocationData {
+export interface ILocation {
   isim: string;
   aciklama: string | null;
   koordinatlar: {
@@ -33,4 +32,7 @@ interface LocationData {
   };
 }
 
-export type { IconType, WrapperProps, ProviderProps, LinkProps, LocationData };
+export interface ITileLayer {
+  url: string;
+  options?: TileLayerOptions;
+}
