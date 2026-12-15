@@ -1,7 +1,7 @@
 {
   "name": "atlas",
   "description": "İzmir'deki önemli, tarihi ve kültürel yerleri gösteren interaktif harita",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "private": true,
   "type": "module",
   "license": "MIT",
